@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalesWave - Sales Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <aside class="sidebar collapsed" id="sidebar">
+            
+            <h2>SalesWave</h2>
+            <nav>
+                <ul>
+                    <li class="active" id="dashboardLink">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Dashboard</span>
+                    </li>
+                    <li id="salesPredictionLink">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Sales Prediction</span>
+                    </li>
+                    <li id="analyticsLink">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Analytics</span>
+                    </li>
+                    <li id="storesLink">
+                        <i class="fa-solid fa-store"></i>
+                        <span>Stores</span>
+                    </li>
+                    <li id="historyLink">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span>Prediction History</span>
+                    </li>
+                    <li id="settingsLink">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+          <section class="page-section active" id="dashboardSection">
+            <h1>Dashboard</h1>
+            <p>Welcome to your sales prediction system</p>
+           <section class="stats">
+             <div class="stat-card total-card">
+                <h3>Total predictions</h3>
+                <h2>115,064</h2>
+                <p>Generated predictions</p>
+             </div>
+             <div class="stat-card average-card">
+                <h3>Average Sales</h3>
+                <h2>$16,603.33</h2>
+                <p>Average predicted sales</p>
+             </div>
+             <div class="stat-card highest-card">
+                <h3>Highest Sales</h3>
+                <h2>$440,599.66</h2>
+                <p>Maximum predicted sales</p>
+             </div>
+             <div class="stat-card lowest-card">
+                <h3>Lowest Sales</h3>
+                <h2>-$348.49</h2>
+                <p>Minimum predicted sales</p>
+             </div>     
+           </section>
+           <section class="dashboard-bottom">
+               <div class="dashboard-chart">
+                 <div class="section-header">
+                   <div>
+                       <h2>Sales Performance Overview</h2>
+                     <p>Track your predicted sales over time</p>
+                   </div>
+                 </div>
+                 <div class="chart-container">
+                    <canvas id="dashboardSalesChart"></canvas>
+                 </div>
+                </div>
+                <div class="insight-card">
+                    <h2>Sales Insights</h2>
+                    <p>Quick overview of your predictions</p>
+                    <div class="insight-item">
+                        <span>Total Predictions</span>
+                        <strong>115,064</strong>
+                    </div>
+                    <div class="insight-item">
+                        <span>Average Sales</span>
+                        <strong>$16,603.33</strong>
+                    </div>
+                    <div class="insight-item">
+                        <span>Best Sales</span>
+                        <strong>$440,599.66</strong>
+                    </div>
+                </div>
+           </section>
+           <section class="quick-actions">
+             <h2>Quick Actions</h2>
+             <p>Choose what you want to do next</p>
+             
+             <div class="action-buttons">
+                <button id="newPredictionBtn">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>New Prediction</span>
+                </button>
+                <button id="viewAnalyticsBtn">
+                    <i class="fa-solid fa-chart-pie"></i>
+                        <span>View Analytics</span>
+                </button>
+             </div>
+           </section>
+          </section>
+          <section class="performance-section page-section" id="performanceSection">
+              <h3>Model Performance</h3>
+              <p>Random Forest model evaluation results</p>
+
+              <div class="performance-cards">
+                  <div class="metric-card">
+                      <h4>MAE</h4>
+                      <h2>1,784.04</h2>
+                      <p>Mean Absolute Error</p>
+                  </div>
+
+                  <div class="metric-card">
+                      <h4>RMSE</h4>
+                      <h2>3,720.26</h2>
+                      <p>Root Mean Squared Error</p>
+                  </div>
+
+                  <div class="metric-card">
+                      <h4>R² Score</h4>
+                      <h2>97.13%</h2>
+                      <p>Model Performance</p>
+                  </div>
+              </div>
+           </section>
+           <section class="charts page-section" id="analyticsSection">
+             <div class="chart-card">
+                <h3>Sales Overview</h3>
+                <p>Predicted sales over time</p>
+                <div class="chart-placeholder">
+                    <canvas id="salesChart"></canvas>
+                </div>
+             </div>
+             <div class="chart-card">
+                <h3>Store Analytics</h3>
+                <p>Compare store performance</p>
+                <div class="chart-placeholder">
+                    <canvas id="storeChart"></canvas>
+                </div>
+             </div>
+           </section>
+           <section class="prediction-card page-section" id="salesPrediction">
+            <div class="prediction-header">
+                <h2>Sales Prediction</h2>
+                <p>Enter store information to predict future sales</p>
+            </div>
+            <div class="prediction-layout">
+                <div class="prediciton-from-card">
+                    <h3>Prediction Details</h3>
+                    <p>Fill in the required information below</p>
+
+                    <div class="prediction-form">
+                        <div>
+                            <label>Store ID</label>
+                            <input type="number" id="storeId" min="1" max="45" placeholder="Enter store ID" required>
+                        </div>
+
+                        <div>
+                            <label>Department</label>
+                            <input type="number" id="department" min="1" placeholder="Enter department" required>
+                        </div>
+
+                        <div>
+                            <label>Prediction Date</label>
+                            <input type="date" id="predictionDate" required>
+                        </div>
+
+                        <button id="predictionBtn">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                             Predict Sales
+                        </button>
+                    </div>
+                </div>
+
+                <div class="prediction-result-card">
+                    <div class="result-icon">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+
+                    <h3>Prediction Result</h3>
+                    <p>Your predicted sales will appear here</p>
+
+                    <div class="result-value">
+                        <span>Estimated Sales</span>
+                        <h2 id="predictedSales">--</h2>
+                    </div>
+                    <p id="predictionMessage"></p>
+                </div>
+            </div>
+           </section>
+           <section class="history-card page-section" id="historySection">
+            <h3>Recent Predictions</h3>
+            <p>Latest sales prediction records</p>
+             <table>
+                 <thead>
+                     <tr>
+                       <th>Store ID</th>
+                       <th>Department</th>
+                       <th>Date</th>
+                       <th>Predicted Sales</th>
+                     </tr>
+                 </thead>
+                 <tbody id="historyTableBody">
+                   <tr>
+                      <td colspan="4">Loading prediction...</td>
+                   </tr>
+                 </tbody>
+             </table>
+           </section>
+           <section class="stores-section page-section" id="storesSection">
+            <h2>Stores</h2>
+            <p>Explore store information and performance</p>
+            <div class="stores-table-container">
+                <table class="stores-table">
+                    <thead>
+                        <tr>
+                            <th>Store ID</th>
+                            <th>Store Type</th>
+                            <th>Store Size</th>
+                            <th>Average Predicted Sales</th>
+                        </tr>
+                    </thead>
+                    <tbody id="storesTableBody">
+                    </tbody>
+                </table>
+            </div>
+           </section>
+           <section class="setting-section page-section" id="settingsSection">
+            <h2>Settings</h2>
+            <p>customize your dashboard preferences</p>
+            <div class="settings-container">
+                <div class="setting-card">
+                    <h3>Appearance</h3>
+                    <p>Choose your dashboard theme</p>
+
+                    <div  class="setting-option">
+                        <label for="themeSelect">Dashboard Theme</label>
+                        <select name="" id="themeSelect">
+                            <option value="light">Light Mode</option>
+                            <option value="dark">Dark Mode</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+           </section>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
